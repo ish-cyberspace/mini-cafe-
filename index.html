@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Café - Good Food, Good Mood</title>
+    <meta name="description" content="Enjoy affordable coffee, chai, burgers, and fresh café favourites at Mini Café. Browse the menu and order directly on WhatsApp.">
+    <meta name="theme-color" content="#b45309">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mini Café - Good Food, Good Mood">
+    <meta property="og:description" content="Affordable coffee, chai, burgers, and fresh café favourites. Order directly on WhatsApp.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mini Café - Good Food, Good Mood">
+    <meta name="twitter:description" content="Affordable coffee, chai, burgers, and fresh café favourites. Order directly on WhatsApp.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; frame-src https://www.google.com/maps/; form-action 'self'; upgrade-insecure-requests">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script src="site.js" defer></script>
+</head>
+<body id="top" class="bg-gray-50 text-gray-800 overflow-x-hidden">
+
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-gray-900">Skip to content</a>
+
+    <!-- Announcement Bar -->
+    <div id="announcement-bar" class="announcement-bar fixed inset-x-0 top-0 z-[60] bg-amber-700 px-4 py-2 text-center text-xs text-white sm:text-sm">
+        <p class="pr-8"><i class="fas fa-bullhorn mr-2" aria-hidden="true"></i><span class="sm:hidden">Student prices — order today!</span><span class="hidden sm:inline">Good food, student-friendly prices — order your favourites today!</span></p>
+        <button id="dismiss-announcement" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-white/80 hover:text-white" aria-label="Dismiss announcement">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="main-navigation" class="bg-white/95 backdrop-blur-sm shadow-md fixed top-10 w-full z-50 transition-all duration-300" data-aos="fade-down" data-aos-duration="1000">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between gap-3 py-3 sm:py-4">
+                <a href="#top" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-lg font-bold text-amber-700 sm:gap-2 sm:text-2xl">
+                    <i class="fas fa-mug-hot animate-bounce" aria-hidden="true"></i> Mini Café
+                </a>
+                <div id="desktop-menu" class="hidden font-medium lg:flex lg:space-x-4 xl:space-x-8">
+                    <a href="#menu" class="relative transition hover:text-amber-600 group">Menu<span class="absolute bottom-0 left-0 h-0.5 w-0 bg-amber-600 transition-all group-hover:w-full"></span></a>
+                    <a href="#combos" class="relative transition hover:text-amber-600 group">Combos<span class="absolute bottom-0 left-0 h-0.5 w-0 bg-amber-600 transition-all group-hover:w-full"></span></a>
+                    <a href="#events" class="relative transition hover:text-amber-600 group">Events<span class="absolute bottom-0 left-0 h-0.5 w-0 bg-amber-600 transition-all group-hover:w-full"></span></a>
+                    <a href="#about" class="relative transition hover:text-amber-600 group">About<span class="absolute bottom-0 left-0 h-0.5 w-0 bg-amber-600 transition-all group-hover:w-full"></span></a>
+                    <a href="#gallery" class="relative transition hover:text-amber-600 group">Gallery<span class="absolute bottom-0 left-0 h-0.5 w-0 bg-amber-600 transition-all group-hover:w-full"></span></a>
+                    <a href="#contact" class="relative transition hover:text-amber-600 group">Contact<span class="absolute bottom-0 left-0 h-0.5 w-0 bg-amber-600 transition-all group-hover:w-full"></span></a>
+                </div>
+                <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+                    <button id="open-cart" type="button" class="relative rounded-full border border-amber-600 px-2.5 py-2 font-semibold text-amber-700 transition hover:bg-amber-50 sm:px-4" aria-label="Open shopping cart, 0 items">
+                        <i class="fas fa-shopping-cart" aria-hidden="true"></i><span class="ml-2 hidden sm:inline">Cart</span>
+                        <span id="cart-count" class="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-600 px-1 text-xs text-white">0</span>
+                    </button>
+                    <a href="https://wa.me/923350815963" aria-label="Order on WhatsApp" class="rounded-full bg-green-500 px-3 py-2 font-semibold text-white shadow-lg transition hover:scale-105 hover:bg-green-600 sm:px-5">
+                        <i class="fab fa-whatsapp sm:mr-2" aria-hidden="true"></i><span class="hidden sm:inline">Order Now</span>
+                    </a>
+                    <button id="toggle-mobile-menu" type="button" class="rounded-full p-2.5 text-gray-700 transition hover:bg-amber-50 lg:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+                        <i id="mobile-menu-icon" class="fas fa-bars" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="mobile-menu" class="hidden border-t border-gray-200 pb-3 lg:hidden">
+                <div class="grid grid-cols-2 gap-2 pt-3 font-medium">
+                    <a href="#menu" class="rounded-lg px-3 py-3 transition hover:bg-amber-50 hover:text-amber-700">Menu</a>
+                    <a href="#combos" class="rounded-lg px-3 py-3 transition hover:bg-amber-50 hover:text-amber-700">Combos</a>
+                    <a href="#events" class="rounded-lg px-3 py-3 transition hover:bg-amber-50 hover:text-amber-700">Events</a>
+                    <a href="#about" class="rounded-lg px-3 py-3 transition hover:bg-amber-50 hover:text-amber-700">About</a>
+                    <a href="#gallery" class="rounded-lg px-3 py-3 transition hover:bg-amber-50 hover:text-amber-700">Gallery</a>
+                    <a href="#contact" class="rounded-lg px-3 py-3 transition hover:bg-amber-50 hover:text-amber-700">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg hero-section flex items-center justify-center text-center text-white px-4 sm:px-6 relative">
+        <div class="hero-content max-w-4xl">
+            <p class="text-amber-400 font-semibold text-sm sm:text-lg mb-2 tracking-widest uppercase" data-aos="fade-down" data-aos-delay="200">Welcome to Mini Café</p>
+            <h1 class="mx-auto max-w-4xl text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-5 sm:mb-6 leading-tight" data-aos="zoom-in" data-aos-delay="400">
+                Good Food, <span class="text-amber-400">Good Mood.</span>
+            </h1>
+            <p class="mx-auto max-w-2xl text-base sm:text-xl mb-7 sm:mb-8 text-gray-200" data-aos="fade-up" data-aos-delay="600">
+                Your perfect, affordable spot for delicious coffee, chai, burgers, and a relaxed environment to study and hang out.
+            </p>
+            <div class="hero-actions flex flex-col gap-3 sm:flex-row sm:justify-center sm:gap-5" data-aos="fade-up" data-aos-delay="800">
+                <a href="#menu" class="hero-action bg-amber-600 text-white px-7 py-3.5 sm:px-8 sm:py-4 rounded-full font-semibold hover:bg-amber-700 transition transform hover:scale-105 shadow-xl">
+                    Explore Our Menu
+                </a>
+                <a href="https://wa.me/923350815963" class="hero-action bg-white text-amber-700 px-7 py-3.5 sm:px-8 sm:py-4 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105 shadow-xl flex items-center justify-center gap-3">
+                    <i class="fab fa-whatsapp text-lg" aria-hidden="true"></i><span>WhatsApp Order</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#highlights" class="text-white text-2xl" aria-label="Scroll to café highlights"><i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+        </div>
+    </header>
+
+    <main id="main-content">
+    <!-- Highlights -->
+    <section id="highlights" class="py-14 bg-white sm:py-20">
+        <div class="container mx-auto px-4 sm:px-6">
+            <h2 class="sr-only">Why Choose Mini Café</h2>
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="rounded-2xl border border-amber-100 bg-amber-50 p-6 hover-lift sm:p-8" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-wallet text-xl text-amber-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Student-Friendly Prices</h3>
+                    <p class="text-gray-600">Delicious food and drinks that fit perfectly into your budget.</p>
+                </div>
+                <div class="rounded-2xl border border-amber-100 bg-amber-50 p-6 hover-lift sm:p-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-book-open text-xl text-amber-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Perfect Study Vibe</h3>
+                    <p class="text-gray-600">A pleasant, quiet, and cozy environment with free Wi-Fi for students.</p>
+                </div>
+                <div class="rounded-2xl border border-amber-100 bg-amber-50 p-6 hover-lift sm:p-8" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-leaf text-xl text-amber-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">100% Fresh & Hygienic</h3>
+                    <p class="text-gray-600">Made fresh daily with high-quality ingredients in a clean kitchen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-14 bg-gray-50 sm:py-20">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 sm:text-4xl md:text-5xl">Our Menu</h2>
+                <div class="w-24 h-1 bg-amber-500 mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Add your favourites to the cart, then send your order straight to us on WhatsApp. Quick-order links are also available on every item.</p>
+                <div id="menu-category-filters" class="mt-6 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter menu by category">
+                    <button type="button" class="rounded-full border border-amber-600 bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700" data-menu-filter="all" aria-pressed="true" aria-controls="menu-cards">All items</button>
+                    <button type="button" class="rounded-full border border-amber-600 bg-white px-4 py-2.5 text-sm font-semibold text-amber-700 transition hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700" data-menu-filter="hot-drinks" aria-pressed="false" aria-controls="menu-cards">Hot drinks</button>
+                    <button type="button" class="rounded-full border border-amber-600 bg-white px-4 py-2.5 text-sm font-semibold text-amber-700 transition hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700" data-menu-filter="cold-drinks" aria-pressed="false" aria-controls="menu-cards">Cold drinks</button>
+                    <button type="button" class="rounded-full border border-amber-600 bg-white px-4 py-2.5 text-sm font-semibold text-amber-700 transition hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700" data-menu-filter="mains" aria-pressed="false" aria-controls="menu-cards">Burgers &amp; sandwiches</button>
+                    <button type="button" class="rounded-full border border-amber-600 bg-white px-4 py-2.5 text-sm font-semibold text-amber-700 transition hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700" data-menu-filter="sides" aria-pressed="false" aria-controls="menu-cards">Sides</button>
+                    <button type="button" class="rounded-full border border-amber-600 bg-white px-4 py-2.5 text-sm font-semibold text-amber-700 transition hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700" data-menu-filter="desserts" aria-pressed="false" aria-controls="menu-cards">Desserts</button>
+                </div>
+                <p id="menu-filter-status" class="sr-only" role="status" aria-live="polite">Showing all 6 menu items.</p>
+                <a href="#combos" class="mt-2 inline-flex min-h-11 items-center font-semibold text-amber-700 underline underline-offset-4 hover:text-amber-900">Browse our combos</a>
+            </div>
+
+            <div class="mx-auto mb-4 mt-8 flex max-w-6xl flex-wrap items-center justify-between gap-2">
+                <h3 id="menu-results-heading" class="text-xl font-bold text-gray-800 sm:text-2xl">All items</h3>
+                <span id="menu-results-count" class="rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-800">6 items</span>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-cards" class="menu-card-grid mx-auto grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <!-- Item 1 -->
+                <div class="menu-card bg-white rounded-2xl shadow-lg overflow-hidden hover-lift" data-menu-category="hot-drinks" data-aos="fade-up" data-aos-delay="100">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&amp;fit=crop&amp;w=500&amp;q=80" srcset="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&amp;fit=crop&amp;w=320&amp;q=75 320w, https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&amp;fit=crop&amp;w=500&amp;q=80 500w, https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" width="500" height="280" loading="lazy" decoding="async" alt="A cup of freshly brewed chai" class="menu-card-image w-full object-cover transition duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Special Chai</h3>
+                            <span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1 rounded-full">Rs 100</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Rich, creamy, and perfectly brewed traditional chai.</p>
+                        <button type="button" data-add-to-cart data-name="Special Chai" data-price="100" class="w-full mb-3 bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition active:scale-95">
+                            <i class="fas fa-cart-plus mr-2" aria-hidden="true"></i>Add to Cart
+                        </button>
+                        <a href="https://wa.me/923350815963?text=Hi, I want to order Special Chai" class="block text-center bg-green-500 text-white py-3 rounded-xl font-semibold hover:bg-green-600 transition transform active:scale-95">
+                            <i class="fab fa-whatsapp mr-2"></i>Quick Order
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="menu-card bg-white rounded-2xl shadow-lg overflow-hidden hover-lift" data-menu-category="cold-drinks" data-aos="fade-up" data-aos-delay="200">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&amp;fit=crop&amp;w=500&amp;q=80" srcset="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&amp;fit=crop&amp;w=320&amp;q=75 320w, https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&amp;fit=crop&amp;w=500&amp;q=80 500w, https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" width="500" height="280" loading="lazy" decoding="async" alt="Iced coffee topped with a creamy foam" class="menu-card-image w-full object-cover transition duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Classic Cold Coffee</h3>
+                            <span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1 rounded-full">Rs 200</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Chilled, creamy, and refreshing blended coffee with ice.</p>
+                        <button type="button" data-add-to-cart data-name="Classic Cold Coffee" data-price="200" class="w-full mb-3 bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition active:scale-95">
+                            <i class="fas fa-cart-plus mr-2" aria-hidden="true"></i>Add to Cart
+                        </button>
+                        <a href="https://wa.me/923350815963?text=Hi, I want to order Classic Cold Coffee" class="block text-center bg-green-500 text-white py-3 rounded-xl font-semibold hover:bg-green-600 transition transform active:scale-95">
+                            <i class="fab fa-whatsapp mr-2"></i>Quick Order
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="menu-card bg-white rounded-2xl shadow-lg overflow-hidden hover-lift" data-menu-category="mains" data-aos="fade-up" data-aos-delay="300">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=500&amp;q=80" srcset="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=320&amp;q=75 320w, https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=500&amp;q=80 500w, https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" width="500" height="280" loading="lazy" decoding="async" alt="A crispy chicken burger with lettuce" class="menu-card-image w-full object-cover transition duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Zinger Burger</h3>
+                            <span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1 rounded-full">Rs 250</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Crispy fried chicken patty with fresh lettuce and special sauce.</p>
+                        <button type="button" data-add-to-cart data-name="Zinger Burger" data-price="250" class="w-full mb-3 bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition active:scale-95">
+                            <i class="fas fa-cart-plus mr-2" aria-hidden="true"></i>Add to Cart
+                        </button>
+                        <a href="https://wa.me/923350815963?text=Hi, I want to order Zinger Burger" class="block text-center bg-green-500 text-white py-3 rounded-xl font-semibold hover:bg-green-600 transition transform active:scale-95">
+                            <i class="fab fa-whatsapp mr-2"></i>Quick Order
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="menu-card bg-white rounded-2xl shadow-lg overflow-hidden hover-lift" data-menu-category="mains" data-aos="fade-up" data-aos-delay="400">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&amp;fit=crop&amp;w=500&amp;q=80" srcset="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&amp;fit=crop&amp;w=320&amp;q=75 320w, https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&amp;fit=crop&amp;w=500&amp;q=80 500w, https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" width="500" height="280" loading="lazy" decoding="async" alt="A grilled chicken club sandwich with fresh vegetables" class="menu-card-image w-full object-cover transition duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Club Sandwich</h3>
+                            <span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1 rounded-full">Rs 200</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Grilled bread with chicken, cheese, egg, and fresh veggies.</p>
+                        <button type="button" data-add-to-cart data-name="Club Sandwich" data-price="200" class="w-full mb-3 bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition active:scale-95">
+                            <i class="fas fa-cart-plus mr-2" aria-hidden="true"></i>Add to Cart
+                        </button>
+                        <a href="https://wa.me/923350815963?text=Hi, I want to order Club Sandwich" class="block text-center bg-green-500 text-white py-3 rounded-xl font-semibold hover:bg-green-600 transition transform active:scale-95">
+                            <i class="fab fa-whatsapp mr-2"></i>Quick Order
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="menu-card bg-white rounded-2xl shadow-lg overflow-hidden hover-lift" data-menu-category="sides" data-aos="fade-up" data-aos-delay="500">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&amp;fit=crop&amp;w=500&amp;q=80" srcset="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&amp;fit=crop&amp;w=320&amp;q=75 320w, https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&amp;fit=crop&amp;w=500&amp;q=80 500w, https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" width="500" height="280" loading="lazy" decoding="async" alt="A serving of crispy golden fries" class="menu-card-image w-full object-cover transition duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Crispy Fries</h3>
+                            <span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1 rounded-full">Rs 150</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Golden, crispy potato fries seasoned with special spices.</p>
+                        <button type="button" data-add-to-cart data-name="Crispy Fries" data-price="150" class="w-full mb-3 bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition active:scale-95">
+                            <i class="fas fa-cart-plus mr-2" aria-hidden="true"></i>Add to Cart
+                        </button>
+                        <a href="https://wa.me/923350815963?text=Hi, I want to order Crispy Fries" class="block text-center bg-green-500 text-white py-3 rounded-xl font-semibold hover:bg-green-600 transition transform active:scale-95">
+                            <i class="fab fa-whatsapp mr-2"></i>Quick Order
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="menu-card bg-white rounded-2xl shadow-lg overflow-hidden hover-lift" data-menu-category="desserts" data-aos="fade-up" data-aos-delay="600">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=500&amp;q=80" srcset="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=320&amp;q=75 320w, https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=500&amp;q=80 500w, https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" width="500" height="280" loading="lazy" decoding="async" alt="A slice of chocolate layer cake" class="menu-card-image w-full object-cover transition duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Chocolate Cake Slice</h3>
+                            <span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1 rounded-full">Rs 150</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Moist, rich chocolate cake perfect with your coffee.</p>
+                        <button type="button" data-add-to-cart data-name="Chocolate Cake Slice" data-price="150" class="w-full mb-3 bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition active:scale-95">
+                            <i class="fas fa-cart-plus mr-2" aria-hidden="true"></i>Add to Cart
+                        </button>
+                        <a href="https://wa.me/923350815963?text=Hi, I want to order Chocolate Cake Slice" class="block text-center bg-green-500 text-white py-3 rounded-xl font-semibold hover:bg-green-600 transition transform active:scale-95">
+                            <i class="fab fa-whatsapp mr-2"></i>Quick Order
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Combos -->
+    <section id="combos" class="relative overflow-hidden bg-amber-700 py-14 text-white sm:py-20">
+        <!-- Background decorative circles -->
+        <div class="absolute top-0 left-0 w-64 h-64 bg-amber-600 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-amber-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse combo-glow-delay"></div>
+
+        <div class="container relative z-10 mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="mb-4 text-3xl font-bold sm:text-4xl md:text-5xl">Special Combos</h2>
+                <div class="w-24 h-1 bg-white mx-auto rounded-full mb-4"></div>
+                <p class="text-amber-200">Great value for students, friends, and study groups.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="relative rounded-2xl bg-white p-6 text-center text-gray-800 hover-lift sm:p-8" data-aos="flip-left" data-aos-delay="100">
+                    <div class="text-3xl mb-4 animate-bounce combo-emoji" aria-hidden="true">📚</div>
+                    <h3 class="text-2xl font-bold mb-2">Study Buddy Combo</h3>
+                    <ul class="text-gray-600 mb-6 space-y-2">
+                        <li>1 Cold Coffee</li>
+                        <li>1 Club Sandwich</li>
+                    </ul>
+                    <div class="text-3xl font-bold text-amber-600 mb-4">Rs 350</div>
+                    <button type="button" data-add-to-cart data-name="Study Buddy Combo" data-price="350" class="w-full mb-3 bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition active:scale-95">
+                        <i class="fas fa-cart-plus mr-2" aria-hidden="true"></i>Add to Cart
+                    </button>
+                    <a href="https://wa.me/923350815963?text=Hi, I want to order Study Buddy Combo" class="block bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition transform active:scale-95">Order on WhatsApp</a>
+                </div>
+                
+                <div class="relative rounded-2xl border-4 border-amber-400 bg-white p-6 text-center text-gray-800 hover-lift sm:p-8" data-aos="flip-left" data-aos-delay="300">
+                    <div class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-4 py-1 rounded-bl-xl rounded-tr-xl animate-pulse">POPULAR</div>
+                    <div class="text-3xl mb-4 animate-bounce combo-emoji combo-emoji-delay-half" aria-hidden="true">🍔</div>
+                    <h3 class="text-2xl font-bold mb-2">Friends Hangout</h3>
+                    <ul class="text-gray-600 mb-6 space-y-2">
+                        <li>2 Zinger Burgers</li>
+                        <li>1 Large Fries</li>
+                        <li>2 Cold Coffees</li>
+                    </ul>
+                    <div class="text-3xl font-bold text-amber-600 mb-4">Rs 800</div>
+                    <button type="button" data-add-to-cart data-name="Friends Hangout Combo" data-price="800" class="w-full mb-3 bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition active:scale-95">
+                        <i class="fas fa-cart-plus mr-2" aria-hidden="true"></i>Add to Cart
+                    </button>
+                    <a href="https://wa.me/923350815963?text=Hi, I want to order Friends Hangout Combo" class="block bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition transform active:scale-95">Order on WhatsApp</a>
+                </div>
+                
+                <div class="relative rounded-2xl bg-white p-6 text-center text-gray-800 hover-lift sm:p-8" data-aos="flip-left" data-aos-delay="500">
+                    <div class="text-3xl mb-4 animate-bounce combo-emoji combo-emoji-delay-one" aria-hidden="true">☕</div>
+                    <h3 class="text-2xl font-bold mb-2">Chai Lovers Pack</h3>
+                    <ul class="text-gray-600 mb-6 space-y-2">
+                        <li>4 Special Chais</li>
+                        <li>2 Cake Slices</li>
+                    </ul>
+                    <div class="text-3xl font-bold text-amber-600 mb-4">Rs 500</div>
+                    <button type="button" data-add-to-cart data-name="Chai Lovers Pack" data-price="500" class="w-full mb-3 bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition active:scale-95">
+                        <i class="fas fa-cart-plus mr-2" aria-hidden="true"></i>Add to Cart
+                    </button>
+                    <a href="https://wa.me/923350815963?text=Hi, I want to order Chai Lovers Pack" class="block bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition transform active:scale-95">Order on WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-14 bg-white sm:py-20">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&amp;fit=crop&amp;w=800&amp;q=80" srcset="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&amp;fit=crop&amp;w=400&amp;q=75 400w, https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="(min-width: 768px) 50vw, 100vw" width="800" height="533" loading="lazy" decoding="async" alt="Cozy café interior with seating and warm lighting" class="relative z-10 rounded-2xl shadow-2xl">
+                        <div class="absolute -bottom-4 -right-4 h-32 w-32 rounded-2xl bg-amber-100 -z-0 sm:-bottom-6 sm:-right-6 sm:h-48 sm:w-48"></div>
+                        <div class="absolute -top-4 -left-4 h-32 w-32 rounded-2xl bg-amber-500 opacity-20 -z-0 sm:-top-6 sm:-left-6 sm:h-48 sm:w-48"></div>
+                    </div>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left" data-aos-duration="1000">
+                    <h2 class="mb-6 text-3xl font-bold sm:text-4xl md:text-5xl">About Mini Café</h2>
+                    <p class="mb-6 text-base leading-relaxed text-gray-600 sm:text-lg">
+                        Mini Café began with a simple passion: to provide students and food lovers with an <strong>affordable, pleasant, and cozy environment</strong> to relax, study, and enjoy great food. 
+                    </p>
+                    <p class="mb-8 text-base leading-relaxed text-gray-600 sm:text-lg">
+                        We keep our café spotless, our ingredients fresh, and our prices fair, because good food should be accessible to everyone. Your smile and satisfaction at the first bite are the reasons we do this every day.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3 p-3 rounded-lg hover:bg-amber-50 transition">
+                            <i class="fas fa-check-circle text-green-500 text-2xl"></i>
+                            <span class="font-semibold">Affordable Prices</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-lg hover:bg-amber-50 transition">
+                            <i class="fas fa-check-circle text-green-500 text-2xl"></i>
+                            <span class="font-semibold">Free Wi-Fi</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-lg hover:bg-amber-50 transition">
+                            <i class="fas fa-check-circle text-green-500 text-2xl"></i>
+                            <span class="font-semibold">Fresh Ingredients</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-lg hover:bg-amber-50 transition">
+                            <i class="fas fa-check-circle text-green-500 text-2xl"></i>
+                            <span class="font-semibold">Hygienic Kitchen</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-14 bg-gray-50 sm:py-20">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="mb-4 text-3xl font-bold sm:text-4xl md:text-5xl">Food & Vibe Gallery</h2>
+                <div class="w-24 h-1 bg-amber-500 mx-auto rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="overflow-hidden rounded-xl shadow-md" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&amp;fit=crop&amp;w=400&amp;q=80" srcset="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&amp;fit=crop&amp;w=320&amp;q=75 320w, https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(min-width: 768px) 25vw, 50vw" width="400" height="256" loading="lazy" decoding="async" alt="Coffee cup and coffee beans on a café table" class="h-40 w-full cursor-pointer object-cover transition duration-700 hover:scale-110 sm:h-64">
+                </div>
+                <div class="overflow-hidden rounded-xl shadow-md" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&amp;fit=crop&amp;w=400&amp;q=80" srcset="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&amp;fit=crop&amp;w=320&amp;q=75 320w, https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(min-width: 768px) 25vw, 50vw" width="400" height="256" loading="lazy" decoding="async" alt="A cheeseburger with fresh toppings" class="h-40 w-full cursor-pointer object-cover transition duration-700 hover:scale-110 sm:h-64">
+                </div>
+                <div class="overflow-hidden rounded-xl shadow-md" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&amp;fit=crop&amp;w=400&amp;q=80" srcset="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&amp;fit=crop&amp;w=320&amp;q=75 320w, https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(min-width: 768px) 25vw, 50vw" width="400" height="256" loading="lazy" decoding="async" alt="A burger served with crispy fries" class="h-40 w-full cursor-pointer object-cover transition duration-700 hover:scale-110 sm:h-64">
+                </div>
+                <div class="overflow-hidden rounded-xl shadow-md" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=400&amp;q=80" srcset="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=320&amp;q=75 320w, https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(min-width: 768px) 25vw, 50vw" width="400" height="256" loading="lazy" decoding="async" alt="Dining area inside a welcoming café" class="h-40 w-full cursor-pointer object-cover transition duration-700 hover:scale-110 sm:h-64">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guest Reviews -->
+    <section id="reviews" class="bg-[#fffaf0] py-14 sm:py-20">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center" data-aos="fade-up">
+                <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-amber-700 sm:text-sm">Loved in D.G. Khan</p>
+                <h2 class="text-3xl font-bold text-[#173b2c] sm:text-4xl md:text-5xl">What Our Guests Say</h2>
+                <div class="mx-auto mt-5 h-1 w-20 rounded-full bg-amber-500"></div>
+            </div>
+            <div class="mx-auto mt-10 max-w-3xl rounded-3xl border border-amber-200 bg-white/80 px-5 py-9 text-center shadow-xl sm:px-10 sm:py-12" data-aos="fade-up">
+                <div class="mb-4 flex justify-center gap-2 text-xl text-amber-500" aria-hidden="true">
+                    <i class="fa-regular fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                </div>
+                <h3 class="text-2xl font-bold leading-tight text-[#173b2c] sm:text-3xl">Be among the first to share your experience</h3>
+                <p class="mx-auto mt-3 max-w-xl leading-relaxed text-gray-600">We only share genuine customer reviews. Tried our chai, coffee, or café favourites? We would love to hear what you think.</p>
+                <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Mini%20Cafe%20Dera%20Ghazi%20Khan" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#173b2c] px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-[#102d22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#173b2c]">
+                        <i class="fab fa-google" aria-hidden="true"></i>Find us on Google
+                    </a>
+                    <a href="https://wa.me/923350815963?text=Hi%20Mini%20Cafe%2C%20I%20would%20like%20to%20share%20feedback%20about%20my%20experience." target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-[#173b2c] px-6 py-3 font-semibold text-[#173b2c] transition hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#173b2c]">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>Send feedback on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="bg-white py-14 sm:py-20">
+        <div class="container mx-auto max-w-3xl px-4 sm:px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="mb-4 text-3xl font-bold sm:text-4xl md:text-5xl">Frequently Asked Questions</h2>
+                <div class="w-24 h-1 bg-amber-500 mx-auto rounded-full"></div>
+            </div>
+            <div class="space-y-4">
+                <details class="group cursor-pointer rounded-xl bg-gray-50 p-4 transition-all duration-300 hover:bg-amber-50 sm:p-6" data-aos="fade-up" data-aos-delay="100">
+                    <summary class="font-bold text-lg flex justify-between items-center list-none">
+                        Do you have Wi-Fi for students?
+                        <span class="group-open:rotate-180 transition duration-300"><i class="fas fa-chevron-down text-amber-600"></i></span>
+                    </summary>
+                    <p class="mt-4 text-gray-600 leading-relaxed">Yes! We offer free, high-speed Wi-Fi to all our customers, making it the perfect place to study or work.</p>
+                </details>
+                <details class="group cursor-pointer rounded-xl bg-gray-50 p-4 transition-all duration-300 hover:bg-amber-50 sm:p-6" data-aos="fade-up" data-aos-delay="200">
+                    <summary class="font-bold text-lg flex justify-between items-center list-none">
+                        How do I place an order?
+                        <span class="group-open:rotate-180 transition duration-300"><i class="fas fa-chevron-down text-amber-600"></i></span>
+                    </summary>
+                    <p class="mt-4 text-gray-600 leading-relaxed">Add items to your cart and check out through WhatsApp, or use a menu item's Quick Order link. You can also call us at <a href="tel:+923350815963" class="font-semibold text-amber-700 underline">+92 335 0815963</a>.</p>
+                </details>
+                <details class="group cursor-pointer rounded-xl bg-gray-50 p-4 transition-all duration-300 hover:bg-amber-50 sm:p-6" data-aos="fade-up" data-aos-delay="300">
+                    <summary class="font-bold text-lg flex justify-between items-center list-none">
+                        What are your opening hours?
+                        <span class="group-open:rotate-180 transition duration-300"><i class="fas fa-chevron-down text-amber-600"></i></span>
+                    </summary>
+                    <p class="mt-4 text-gray-600 leading-relaxed">We are open every day from 10:00 AM to 11:00 PM.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events and Catering Enquiries -->
+    <section id="events" class="relative overflow-hidden bg-gray-900 py-14 text-white sm:py-20">
+        <div class="absolute -left-24 top-0 h-72 w-72 rounded-full bg-amber-600 opacity-10 blur-3xl" aria-hidden="true"></div>
+        <div class="container relative z-10 mx-auto px-4 sm:px-6">
+            <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+                <div data-aos="fade-right">
+                    <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-amber-400 sm:text-sm">Events & group catering</p>
+                    <h2 class="mb-5 text-3xl font-bold sm:text-4xl md:text-5xl">Make your gathering feel special</h2>
+                    <p class="mb-8 max-w-xl text-gray-300">Planning a birthday, family get-together, or office event? Tell us your date, guest count, and food needs. We’ll discuss suitable café favourites and confirm the details with you on WhatsApp.</p>
+
+                    <div class="grid gap-3 sm:grid-cols-2">
+                        <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-amber-300"><i class="fas fa-cake-candles" aria-hidden="true"></i></span>
+                            <div><h3 class="font-semibold">Birthday gatherings</h3><p class="mt-1 text-sm text-gray-400">Chai, coffee, snacks, and shareable favourites.</p></div>
+                        </div>
+                        <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-amber-300"><i class="fas fa-briefcase" aria-hidden="true"></i></span>
+                            <div><h3 class="font-semibold">Office events</h3><p class="mt-1 text-sm text-gray-400">Ask about coffee, tea, and snack packages.</p></div>
+                        </div>
+                        <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-amber-300"><i class="fas fa-people-group" aria-hidden="true"></i></span>
+                            <div><h3 class="font-semibold">Family gatherings</h3><p class="mt-1 text-sm text-gray-400">Group orders built around café menu favourites.</p></div>
+                        </div>
+                        <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-amber-300"><i class="fas fa-bowl-food" aria-hidden="true"></i></span>
+                            <div><h3 class="font-semibold">Custom food orders</h3><p class="mt-1 text-sm text-gray-400">Share your menu preferences and serving needs.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-amber-200 bg-[#fffdf7] p-5 text-gray-800 shadow-2xl sm:p-8" data-aos="fade-left">
+                    <h3 class="mb-6 text-2xl font-bold">Send an event enquiry</h3>
+                    <form id="event-booking-form" class="space-y-4">
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <div>
+                                <label for="event-name" class="mb-1.5 block text-sm font-medium">Your name <span class="text-red-600" aria-hidden="true">*</span></label>
+                                <input id="event-name" name="name" type="text" autocomplete="name" maxlength="80" required class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+                            </div>
+                            <div>
+                                <label for="event-type" class="mb-1.5 block text-sm font-medium">Event type <span class="text-red-600" aria-hidden="true">*</span></label>
+                                <select id="event-type" name="type" required class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+                                    <option value="" selected disabled>Select event</option>
+                                    <option>Birthday gathering</option>
+                                    <option>Family gathering</option>
+                                    <option>Office event or meeting</option>
+                                    <option>Other celebration</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="event-guests" class="mb-1.5 block text-sm font-medium">Number of guests <span class="text-red-600" aria-hidden="true">*</span></label>
+                                <input id="event-guests" name="guests" type="number" min="1" step="1" inputmode="numeric" required class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" placeholder="e.g. 20">
+                            </div>
+                            <div>
+                                <label for="event-date" class="mb-1.5 block text-sm font-medium">Event date <span class="text-red-600" aria-hidden="true">*</span></label>
+                                <input id="event-date" name="date" type="date" required class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="event-food-needs" class="mb-1.5 block text-sm font-medium">Food requirements <span class="font-normal text-gray-500">(optional)</span></label>
+                            <textarea id="event-food-needs" name="food-needs" rows="3" maxlength="700" class="w-full resize-y rounded-lg border border-amber-200 bg-white px-3 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" placeholder="Menu ideas, dietary needs, pickup or delivery details"></textarea>
+                        </div>
+                        <button type="submit" class="w-full rounded-xl bg-amber-600 px-4 py-3 font-semibold text-white shadow-sm transition hover:bg-amber-700 focus-visible:outline-amber-700">
+                            <i class="fab fa-whatsapp mr-2" aria-hidden="true"></i>Send enquiry on WhatsApp
+                        </button>
+                        <p id="event-form-status" class="text-sm text-gray-600" role="status" aria-live="polite"></p>
+                        <p class="text-xs leading-relaxed text-gray-500">This sends an enquiry, not a confirmed booking. The café will confirm menu, availability, pricing, and pickup or delivery arrangements with you on WhatsApp.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative overflow-hidden bg-gray-900 py-14 text-white sm:py-20">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-amber-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10"></div>
+        <div class="container relative z-10 mx-auto px-4 sm:px-6">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div data-aos="fade-right">
+                    <h2 class="mb-6 text-3xl font-bold sm:text-4xl md:text-5xl">Come Say Hello!</h2>
+                    <p class="mb-8 text-base text-gray-400 sm:text-lg">Drop by our café for a cozy study session or place an order on WhatsApp.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 group">
+                            <div class="bg-amber-600 p-3 rounded-full group-hover:scale-105 transition duration-300"><i class="fas fa-map-marker-alt text-base"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg">Location</h4>
+                                <p class="text-gray-400"><a href="https://wa.me/923350815963?text=Hi%2C%20could%20you%20share%20your%20location%3F" class="underline decoration-gray-500 underline-offset-4 hover:text-white">Message us for directions</a></p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 group">
+                            <div class="bg-amber-600 p-3 rounded-full group-hover:scale-105 transition duration-300"><i class="fas fa-clock text-base"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg">Opening Hours</h4>
+                                <p class="text-gray-400">Daily: 10:00 AM – 11:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 group">
+                            <div class="bg-green-500 p-3 rounded-full group-hover:scale-105 transition duration-300"><i class="fab fa-whatsapp text-base"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg">Call / WhatsApp</h4>
+                                <p class="text-gray-400"><a href="tel:+923350815963" class="underline decoration-gray-500 underline-offset-4 hover:text-white">+92 335 0815963</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-gray-700 bg-gray-800 p-5 shadow-2xl sm:p-8" data-aos="fade-left">
+                    <h3 class="text-2xl font-bold mb-6">Send us a Message</h3>
+                    <form id="contact-form">
+                        <label for="contact-name" class="mb-2 block font-medium">Your Name</label>
+                        <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="80" required class="mb-4 w-full rounded-xl border border-transparent bg-gray-700 p-4 text-white transition focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <label for="msg" class="mb-2 block font-medium">Your Message or Order Details</label>
+                        <textarea id="msg" name="message" rows="4" maxlength="1000" required class="mb-4 w-full rounded-xl border border-transparent bg-gray-700 p-4 text-white transition focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                        <button type="submit" class="w-full bg-green-500 text-white font-bold py-4 rounded-xl hover:bg-green-600 transition transform hover:scale-[1.02] active:scale-95 shadow-lg">
+                            <i class="fab fa-whatsapp mr-2 text-xl"></i>Send via WhatsApp
+                        </button>
+                        <p id="form-status" class="mt-3 text-sm text-gray-300" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+            <div class="mt-10 overflow-hidden rounded-2xl border border-gray-700 bg-gray-800 shadow-2xl" data-aos="fade-up">
+                <div class="border-b border-gray-700 px-5 py-4 sm:px-7">
+                    <h3 class="text-xl font-bold sm:text-2xl">Find us on the map</h3>
+                    <p class="mt-1 text-sm text-gray-400">Ghazi University, Dera Ghazi Khan</p>
+                </div>
+                <iframe
+                    title="Map showing Ghazi University in Dera Ghazi Khan"
+                    src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d110519.67230109057!2d70.56892310533883!3d30.04432306853314!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sghazi%20university%20dera%20ghazi%20khan!5e0!3m2!1sen!2s!4v1797390006446!5m2!1sen!2s"
+                    width="600"
+                    height="450"
+                    class="block h-72 w-full border-0 sm:h-96"
+                    allowfullscreen
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 bg-gray-950 text-gray-300">
+        <div class="container mx-auto grid gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+            <div class="md:col-span-2 lg:col-span-1">
+                <a href="#top" class="inline-flex items-center gap-2 text-xl font-bold text-amber-400">
+                    <i class="fas fa-mug-hot" aria-hidden="true"></i> Mini Café
+                </a>
+                <p class="mt-3 max-w-xs text-sm leading-relaxed text-gray-400">Good Food, Good Mood. Coffee, chai, and café favourites made for good moments.</p>
+            </div>
+            <nav aria-label="Footer navigation">
+                <h2 class="mb-3 text-sm font-bold uppercase tracking-wider text-white">Explore</h2>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#menu" class="inline-block py-1 hover:text-amber-300">Menu</a></li>
+                    <li><a href="#combos" class="inline-block py-1 hover:text-amber-300">Combos</a></li>
+                    <li><a href="#events" class="inline-block py-1 hover:text-amber-300">Events & Catering</a></li>
+                    <li><a href="#reviews" class="inline-block py-1 hover:text-amber-300">Reviews</a></li>
+                    <li><a href="#contact" class="inline-block py-1 hover:text-amber-300">Contact</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Legal information">
+                <h2 class="mb-3 text-sm font-bold uppercase tracking-wider text-white">Information</h2>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="privacy-policy.html" class="inline-block py-1 hover:text-amber-300">Privacy Policy</a></li>
+                    <li><a href="terms-and-conditions.html" class="inline-block py-1 hover:text-amber-300">Terms & Conditions</a></li>
+                    <li><a href="disclaimer.html" class="inline-block py-1 hover:text-amber-300">Disclaimer</a></li>
+                    <li><a href="cookie-policy.html" class="inline-block py-1 hover:text-amber-300">Cookie Policy</a></li>
+                </ul>
+            </nav>
+            <div>
+                <h2 class="mb-3 text-sm font-bold uppercase tracking-wider text-white">Get in touch</h2>
+                <p class="text-sm text-gray-400">Questions about an order or event?</p>
+                <a href="https://wa.me/923350815963" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-amber-300 hover:text-amber-200">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 px-4 py-4 text-center text-xs text-gray-500 sm:px-6 sm:text-sm">
+            <p>&copy; 2026 Mini Café. All rights reserved. <span class="text-amber-400">Good Food, Good Mood.</span></p>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart -->
+    <div id="cart-overlay" class="fixed inset-0 z-[70] hidden bg-black/50" aria-hidden="true">
+        <section id="cart-dialog" role="dialog" aria-modal="true" aria-labelledby="cart-title" class="cart-dialog absolute right-0 top-0 flex w-full max-w-md flex-col bg-white shadow-xl">
+            <div class="flex items-center justify-between border-b border-amber-100 px-4 py-4 sm:px-6">
+                <div>
+                    <p class="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">WhatsApp order</p>
+                    <h2 id="cart-title" class="text-2xl font-bold text-gray-800">Your Order</h2>
+                </div>
+                <button id="close-cart" type="button" class="rounded-full p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-800" aria-label="Close shopping cart">
+                    <i class="fas fa-times text-xl" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="cart-order-form" class="flex min-h-0 flex-1 flex-col">
+                <div class="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain p-4 sm:p-6">
+                    <div>
+                        <div id="cart-items" class="space-y-3"></div>
+                        <button id="add-another-item" type="button" class="mt-3 w-full rounded-xl border border-dashed border-amber-500 px-4 py-3 text-sm font-semibold text-amber-700 transition hover:bg-amber-50">
+                            <i class="fas fa-plus mr-2" aria-hidden="true"></i>Add another item
+                        </button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label for="order-name" class="mb-1.5 block text-sm font-medium text-gray-700">Your name</label>
+                            <input id="order-name" name="name" type="text" autocomplete="name" maxlength="80" required class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2.5 text-sm text-gray-800 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+                        </div>
+                        <div>
+                            <label for="order-fulfilment" class="mb-1.5 block text-sm font-medium text-gray-700">Pickup or delivery</label>
+                            <select id="order-fulfilment" name="fulfilment" class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2.5 text-sm text-gray-800 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+                                <option value="pickup">Pickup</option>
+                                <option value="delivery">Home delivery</option>
+                            </select>
+                        </div>
+                        <div id="delivery-fields" class="hidden">
+                            <label for="delivery-address" class="mb-1.5 block text-sm font-medium text-gray-700">Delivery address / area</label>
+                            <textarea id="delivery-address" name="address" rows="2" maxlength="250" class="w-full resize-y rounded-lg border border-amber-200 bg-white px-3 py-2.5 text-sm text-gray-800 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" placeholder="Enter your complete address and area"></textarea>
+                            <p class="mt-1.5 text-xs leading-relaxed text-gray-500">Delivery is free within 2 km of the café. We’ll confirm your area on WhatsApp; any fee outside this radius is not included in the estimate.</p>
+                        </div>
+                        <div>
+                            <label for="order-notes" class="mb-1.5 block text-sm font-medium text-gray-700">Notes <span class="font-normal text-gray-500">(optional)</span></label>
+                            <textarea id="order-notes" name="notes" rows="2" maxlength="500" class="w-full resize-y rounded-lg border border-amber-200 bg-white px-3 py-2.5 text-sm text-gray-800 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" placeholder="Anything else we should know?"></textarea>
+                        </div>
+                    </div>
+                    <p id="discount-message" class="rounded-lg bg-amber-50 px-3 py-2.5 text-sm text-amber-900">Get <strong>5% off</strong> when your food subtotal reaches Rs 1,500.</p>
+                </div>
+                <div class="cart-summary border-t border-amber-100 bg-white p-4 sm:px-6 sm:py-4">
+                    <div class="mb-3 space-y-1.5 text-sm">
+                        <div class="flex justify-between gap-3 text-gray-600"><span>Subtotal</span><span id="cart-subtotal">Rs 0</span></div>
+                        <div id="discount-row" class="hidden justify-between gap-3 font-medium text-green-700"><span>5% discount</span><span id="cart-discount">− Rs 0</span></div>
+                        <div class="flex justify-between gap-3 text-gray-600"><span id="delivery-label">Pickup</span><span id="delivery-cost">Free</span></div>
+                    </div>
+                    <div class="mb-3 flex items-center justify-between gap-3 border-t border-dashed border-amber-200 pt-3 font-bold">
+                        <span>Estimated total</span>
+                        <span id="cart-total" class="text-xl text-gray-900">Rs 0</span>
+                    </div>
+                    <button id="checkout-cart" type="submit" class="w-full rounded-xl bg-green-500 py-3 font-semibold text-white shadow-sm transition hover:bg-green-600 disabled:cursor-not-allowed disabled:opacity-50" disabled>
+                        <i class="fab fa-whatsapp mr-2" aria-hidden="true"></i>Send order on WhatsApp
+                    </button>
+                    <p id="cart-form-status" class="mt-2 text-center text-xs text-red-700" role="status" aria-live="polite"></p>
+                    <div class="mt-2 flex items-center justify-between gap-3">
+                        <button id="clear-cart" type="button" class="py-2 text-sm font-semibold text-gray-500 transition hover:text-red-600" disabled>Clear cart</button>
+                        <p class="text-right text-xs text-gray-500">WhatsApp opens with your order ready to review.</p>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </div>
+    <div id="cart-notice" class="fixed bottom-24 left-1/2 z-[80] hidden w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-xl bg-gray-900 px-5 py-3 text-center font-medium text-white shadow-lg sm:bottom-6" role="status" aria-live="polite"></div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923350815963" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp">
+        <i class="fab fa-whatsapp text-xl"></i>
+        <span class="hidden">Order on WhatsApp</span>
+    </a>
+
+</body>
+</html>
